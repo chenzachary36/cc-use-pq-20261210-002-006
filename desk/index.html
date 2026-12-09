@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>商事转介交接台</title>
+<link rel="stylesheet" href="/desk.css">
+<script type="module" src="/ENTRY"></script>
+</head>
+<body>
+<header class="brand"><h1>商事转介交接台</h1><p>整理材料、交接及回执 · 合成训练数据</p></header>
+<main>
+  <aside>
+    <h2>事项目录</h2>
+    <form id="filter">
+      <label>事项编号、日期或名称<input name="q" maxlength="50"></label>
+      <label>议题<select name="topic"></select></label>
+      <label>提交台<select name="origin"></select></label>
+      <button type="submit">检索</button>
+    </form>
+    <div id="directory" aria-live="polite"></div>
+    <div id="pager" class="row"></div>
+  </aside>
+  <article>
+    <div id="case" aria-busy="true"></div>
+    <nav id="work" aria-label="办理环节">
+      <button type="button" data-panel="materials">材料收录</button>
+      <button type="button" data-panel="dispatch">发包核对</button>
+      <button type="button" data-panel="receiver">接收回执</button>
+      <button type="button" data-panel="worklist">各台待办</button>
+      <button type="button" data-panel="archive">交接沿革</button>
+    </nav>
+    <p id="status" role="status"></p>
+    <section id="panel" aria-live="polite"></section>
+  </article>
+</main>
+</body>
+</html>
