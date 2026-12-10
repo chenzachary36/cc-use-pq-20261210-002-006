@@ -5,10 +5,10 @@ import { dirname,resolve } from 'node:path';
 import { caseById } from '../intake/cases.js';
 import { collect } from '../intake/materials.js';
 import { identifier,object,requireValue } from '../intake/fields.js';
-import { empty,respond,send,stage } from '../transfer/lifecycle.js';
+import { empty,respond,send,stage,reschedule } from '../transfer/lifecycle.js';
 
 const operations={
-  material:(_info,file,request,at)=>collect(file,request,at), send, respond,
+  material:(_info,file,request,at)=>collect(file,request,at), send, respond, reschedule,
 };
 const schema=`
 CREATE TABLE IF NOT EXISTS dossier (
@@ -78,6 +78,8 @@ export function openRegister(location,clock=()=>new Date()) {
   const states=db.prepare('SELECT id,stage FROM dossier');
   const receipts=db.prepare('SELECT seq,stamp,result FROM operation WHERE request=?');
   const history=db.prepare('SELECT seq,action,result FROM operation WHERE case_id=? ORDER BY seq');
+  const latestSequence=db.prepare('SELECT COALESCE(MAX(seq),0) AS seq FROM operation');
+  const changesSince=db.prepare('SELECT seq,case_id,action FROM operation WHERE seq>? ORDER BY seq');
   const storing=db.prepare(`
     INSERT INTO dossier(id,stage,payload) VALUES (?,?,?)
     ON CONFLICT(id) DO UPDATE SET stage=excluded.stage,payload=excluded.payload
@@ -119,6 +121,8 @@ export function openRegister(location,clock=()=>new Date()) {
   return {
     get,perform,
     stages() { return Object.fromEntries(states.all().map(row=>[row.id,row.stage])); },
+    latestSequence() { return Number(latestSequence.get().seq); },
+    changesSince(seq) { return changesSince.all(Number(seq)).map(row=>({seq:Number(row.seq),caseId:row.case_id,action:row.action})); },
     audit(id) {
       caseById(id);
       return history.all(id).map(row=>({sequence:row.seq,action:row.action,result:JSON.parse(row.result)}));

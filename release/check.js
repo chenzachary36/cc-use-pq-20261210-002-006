@@ -134,14 +134,22 @@ export async function acceptance() {
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const [mode,entry,output]=process.argv.slice(2);
-  const scenarios={
-    narrow:{slow:true,prepare:weak,journey:narrow},
-    archive:{slow:true,prepare:store=>populate(store,{send:true,reply:'received'}),journey:archived},
-    journey:{prepare:populate,journey},
-  };
-  if(mode && !Object.hasOwn(scenarios,entry)) throw new Error('选择 journey、narrow 或 archive');
-  const result=mode?await profile({mode,...scenarios[entry]}):await acceptance();
-  const text=JSON.stringify(result,null,2)+'\n';
-  if(output) await writeFile(output,text,{flag:'wx'});
-  else process.stdout.write(text);
+  if(mode==='watch' || entry==='watch') {
+    const { runWatch } = await import('./watch.js');
+    const watchOutput=mode==='watch'?entry:output;
+    const result=await runWatch({output:watchOutput});
+    if(!watchOutput) process.stdout.write(JSON.stringify(result,null,2)+'\n');
+    if(!result.passed) process.exitCode=1;
+  } else {
+    const scenarios={
+      narrow:{slow:true,prepare:weak,journey:narrow},
+      archive:{slow:true,prepare:store=>populate(store,{send:true,reply:'received'}),journey:archived},
+      journey:{prepare:populate,journey},
+    };
+    if(mode && !Object.hasOwn(scenarios,entry)) throw new Error('选择 journey、narrow、archive 或 watch');
+    const result=mode?await profile({mode,...scenarios[entry]}):await acceptance();
+    const text=JSON.stringify(result,null,2)+'\n';
+    if(output) await writeFile(output,text,{flag:'wx'});
+    else process.stdout.write(text);
+  }
 }

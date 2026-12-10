@@ -1,0 +1,1039 @@
+{
+  "task": "watch-32-production",
+  "generatedAt": "2026-12-10T03:41:50.915Z",
+  "environment": {
+    "node": "v22.23.4",
+    "chromiumRequired": "141.0.7390.37",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "throttling": {
+      "latency": 55,
+      "downloadThroughput": 192000,
+      "uploadThroughput": 96000,
+      "cpuRate": 3
+    },
+    "cache": "disabled (CDP setCacheDisabled)"
+  },
+  "limits": {
+    "scriptTransfer": 12288,
+    "businessInitialTransfer": 16384,
+    "businessIncrementalTransfer": 8192,
+    "reactionMs": 4000,
+    "cls": 0.1,
+    "observationMs": 30000
+  },
+  "startedAt": 1796874110914,
+  "checks": [
+    {
+      "name": "Chromium 版本为 141.0.7390.37",
+      "ok": true,
+      "detail": "141.0.7390.37"
+    },
+    {
+      "name": "导航到首批待办可操作时脚本传输 ≤ 12 KiB",
+      "ok": true,
+      "detail": {
+        "transfer": 10552,
+        "limit": 12288,
+        "bodyBytes": 9952,
+        "count": 2
+      }
+    },
+    {
+      "name": "导航阶段业务响应传输 ≤ 16 KiB",
+      "ok": true,
+      "detail": {
+        "transfer": 3580,
+        "limit": 16384,
+        "bodyBytes": 2380,
+        "count": 4,
+        "paths": [
+          "/api/catalog",
+          "/api/summary?id=CASE-001",
+          "/api/directory?offset=0&limit=8",
+          "/api/watch?desk=SOUTH-COM&focus=CASE-001"
+        ]
+      }
+    },
+    {
+      "name": "开页呈现 32 笔待回执且每笔仍可操作",
+      "ok": true,
+      "detail": {
+        "rowCount": 32,
+        "waiting": "32",
+        "operableRows": 32,
+        "buttonCount": 96
+      }
+    },
+    {
+      "name": "期限分组为 今天要办 7 / 按时待查 25",
+      "ok": true,
+      "detail": {
+        "waiting": "32",
+        "today": "7",
+        "ontime": "25",
+        "done": "0",
+        "overdue": "0"
+      }
+    },
+    {
+      "name": "被核对事项固定为 CASE-001 且首屏即临界状态",
+      "ok": true,
+      "detail": {
+        "focus": "CASE-001",
+        "first": "CASE-001",
+        "conclusion": "today-urgent"
+      }
+    },
+    {
+      "name": "同台正式状态变动后 4 秒内屏上得到已回执状态",
+      "ok": true,
+      "detail": {
+        "postStatus": 201,
+        "code": null,
+        "reactionFromPostMs": 371,
+        "reactionFromInjectMs": 385,
+        "waitPollMs": 371,
+        "observed": "acked-received"
+      }
+    },
+    {
+      "name": "同台确认后待回执数量自动由 32 变为 31（无需重查）",
+      "ok": true,
+      "detail": {
+        "waiting": "31",
+        "today": "6",
+        "ontime": "25",
+        "done": "1",
+        "overdue": "0"
+      }
+    },
+    {
+      "name": "适用期限跨过截止后 4 秒内显示按时补正的当下结论",
+      "ok": true,
+      "detail": {
+        "crossAt": 1796874137061,
+        "obsOffsetAtCrossMs": 24647,
+        "detectedWall": 1796874137183,
+        "latencyMs": 122,
+        "observed": "ontime-crossed"
+      }
+    },
+    {
+      "name": "跨截止后仍保留“期限内发出”的可核对依据",
+      "ok": true,
+      "detail": {
+        "conclusion": "ontime-crossed",
+        "pill": "截止时点已过 · 该包在期限内发出，按按时补正查验",
+        "deadline": "适用期限 2026-12-10 11:42 周四 · 截止时点已过",
+        "basis": "依据 CAL-BIZ-01 v2 · Asia/Shanghai 当地时间 · 海湾商事台·签收员周禾 / 北岸提交台·001"
+      }
+    },
+    {
+      "name": "被核对包收到正式回执后 4 秒内显示已接收结论",
+      "ok": true,
+      "detail": {
+        "postStatus": 201,
+        "reactionFromPostMs": 111,
+        "reactionFromInjectMs": 118,
+        "waitPollMs": 111,
+        "observed": "acked-received"
+      }
+    },
+    {
+      "name": "两笔同台确认后计数为 待回执 30 / 已回执 2",
+      "ok": true,
+      "detail": {
+        "waiting": "30",
+        "today": "5",
+        "ontime": "25",
+        "done": "2",
+        "overdue": "0"
+      }
+    },
+    {
+      "name": "被核对事项仍在首位且焦点未丢",
+      "ok": true,
+      "detail": {
+        "focus": "CASE-001",
+        "first": "CASE-001"
+      }
+    },
+    {
+      "name": "其它接收台变动写入成功",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "code": null
+      }
+    },
+    {
+      "name": "首批可用后 30 秒内新增业务传输 ≤ 8 KiB（SSE 紧凑补丁，无全量重查）",
+      "ok": true,
+      "detail": {
+        "postReadyApiTransfer": 0,
+        "postReadyApiCount": 0,
+        "ssePayloadBytes": 3324,
+        "sseWireCdpDelta": 3448,
+        "sseFramingAllowance": 1024,
+        "totalTransfer": 4348
+      }
+    },
+    {
+      "name": "观测窗内没有全量重查 /api/watch（仅首次快照 + SSE 补丁）",
+      "ok": true,
+      "detail": {
+        "watchRequests": [
+          {
+            "status": 200,
+            "encoded": 1744
+          }
+        ]
+      }
+    },
+    {
+      "name": "其它台变动不改变本屏事项顺序、位置与焦点",
+      "ok": true,
+      "detail": {
+        "orderSame": true,
+        "focus": "CASE-001"
+      }
+    },
+    {
+      "name": "主屏收到并忽略了其它接收台补丁（可核对追踪）",
+      "ok": true,
+      "detail": [
+        {
+          "t": 27188,
+          "event": "ignore-other-desk",
+          "desk": "SOUTH-MED",
+          "id": "CASE-005"
+        }
+      ]
+    },
+    {
+      "name": "30 秒观测窗布局位移 CLS < 0.1",
+      "ok": true,
+      "detail": {
+        "cls": 0.015785130650315407,
+        "entries": [
+          {
+            "value": 0.004528916939370012,
+            "startTime": 551.7999999821186
+          },
+          {
+            "value": 0.0027683565059185553,
+            "startTime": 25582.29999998212
+          },
+          {
+            "value": 0.00848785720502684,
+            "startTime": 25705.19999998808
+          }
+        ]
+      }
+    },
+    {
+      "name": "实际回执可查到当时引用的发出与期限事实",
+      "ok": true,
+      "detail": {
+        "textHasCutoffLocal": true,
+        "textHasCalendar": true,
+        "textHasSent": true,
+        "textHasOnTime": true,
+        "packetCutoffMatches": true,
+        "packetTimely": true,
+        "ackReceived": true,
+        "cutoffLocal": "2026-12-10 11:42"
+      }
+    },
+    {
+      "name": "超过适用期限且无新受理确认时，补正发出被拒绝",
+      "ok": true,
+      "detail": {
+        "status": 409,
+        "code": "deadline-expired",
+        "message": "本次补正已超过适用营业期限（接收台当地 2026-12-10 10:31 截止），须先由双方确认新的受理期限"
+      }
+    },
+    {
+      "name": "值班屏上双方确认改期后显示新的可办结论",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "observed": "await-resend",
+        "waitMs": 92
+      }
+    },
+    {
+      "name": "改期后展示按修订日历算出的新截止（接收台当地时间）",
+      "ok": true,
+      "detail": {
+        "expectedText": "2026-12-14 18:00",
+        "deadline": "适用期限 2026-12-14 18:00 周一 · 剩 4 天 06 小时",
+        "basis": "依据 CAL-BIZ-01 v2 · Asia/Shanghai 当地时间 · 北岸接收台·闻笛 / 南岸提交台·004"
+      }
+    },
+    {
+      "name": "原期限签认与改期约定同时留档、序号连续，新截止与日历计算一致",
+      "ok": true,
+      "detail": [
+        {
+          "seq": 1,
+          "kind": "return",
+          "cutoffAt": "2026-12-10T02:31:51.222Z",
+          "cutoffLocalText": "2026-12-10 10:31",
+          "calendarVersion": 2,
+          "signers": {
+            "receiver": "北岸接收台·闻笛",
+            "submitter": "南岸提交台·004"
+          }
+        },
+        {
+          "seq": 2,
+          "kind": "reschedule",
+          "cutoffAt": "2026-12-14T10:00:00.000Z",
+          "cutoffLocalText": "2026-12-14 18:00",
+          "calendarVersion": 2,
+          "signers": {
+            "receiver": "北岸接收台·闻笛",
+            "submitter": "南岸提交台·004"
+          }
+        }
+      ]
+    },
+    {
+      "name": "新受理确认覆盖后，补正包可发出且按时判定引用第 2 份期限",
+      "ok": true,
+      "detail": {
+        "status": 201,
+        "number": 2,
+        "timely": true,
+        "refSeq": 2,
+        "refCutoff": "2026-12-14T10:00:00.000Z"
+      }
+    },
+    {
+      "name": "改期补正最终回执成功",
+      "ok": true,
+      "detail": {
+        "status": 201
+      }
+    },
+    {
+      "name": "浏览器无页面脚本错误",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "build": {
+    "scripts": [
+      {
+        "name": "shell",
+        "url": "/assets/shell-7ec517c5.js",
+        "bytes": 8603,
+        "brotli": 2657
+      },
+      {
+        "name": "watch",
+        "url": "/assets/watch-1d27a079.js",
+        "bytes": 25619,
+        "brotli": 7295
+      },
+      {
+        "name": "materials",
+        "url": "/assets/materials-61a1ee1c.js",
+        "bytes": 4145,
+        "brotli": 1518
+      },
+      {
+        "name": "dispatch",
+        "url": "/assets/dispatch-a3e473bb.js",
+        "bytes": 3099,
+        "brotli": 1217
+      },
+      {
+        "name": "receiver",
+        "url": "/assets/receiver-a3e434e9.js",
+        "bytes": 2803,
+        "brotli": 996
+      },
+      {
+        "name": "worklist",
+        "url": "/assets/worklist-89d2e9a2.js",
+        "bytes": 1980,
+        "brotli": 836
+      },
+      {
+        "name": "archive",
+        "url": "/assets/archive-61d48566.js",
+        "bytes": 3043,
+        "brotli": 1160
+      }
+    ]
+  },
+  "seed": {
+    "cases": 32,
+    "watchCase": "CASE-001",
+    "crossAt": "2026-12-10T03:42:17.061Z",
+    "crossLocal": "2026-12-10 11:42（周四，GMT+08:00）",
+    "auxOverdue": {
+      "id": "CASE-004",
+      "overdueCutoff": "2026-12-10T02:31:51.222Z"
+    }
+  },
+  "origin": "http://127.0.0.1:33223",
+  "browser": "141.0.7390.37",
+  "navigation": {
+    "gotoToReadyMs": 779,
+    "timing": {
+      "domContentLoaded": 329.59999999403954,
+      "load": 331.2999999821186,
+      "responseEnd": 66.7999999821186
+    }
+  },
+  "windowA": {
+    "markTime": 633.0999999940395,
+    "scripts": {
+      "count": 2,
+      "bytes": 9952,
+      "transfer": 10552,
+      "records": [
+        {
+          "path": "/assets/shell-7ec517c5.js",
+          "search": "",
+          "bytes": 2657,
+          "transfer": 2957,
+          "started": 113,
+          "ended": 276.69999998807907,
+          "duration": 163.69999998807907
+        },
+        {
+          "path": "/assets/watch-1d27a079.js",
+          "search": "",
+          "bytes": 7295,
+          "transfer": 7595,
+          "started": 408.09999999403954,
+          "ended": 525.2999999821186,
+          "duration": 117.19999998807907
+        }
+      ]
+    },
+    "api": {
+      "count": 4,
+      "bytes": 2380,
+      "transfer": 3580,
+      "records": [
+        {
+          "path": "/api/catalog",
+          "search": "",
+          "bytes": 374,
+          "transfer": 674,
+          "started": 329,
+          "ended": 401.69999998807907,
+          "duration": 72.69999998807907
+        },
+        {
+          "path": "/api/summary",
+          "search": "?id=CASE-001",
+          "bytes": 273,
+          "transfer": 573,
+          "started": 407.2999999821186,
+          "ended": 471.7999999821186,
+          "duration": 64.5
+        },
+        {
+          "path": "/api/directory",
+          "search": "?offset=0&limit=8",
+          "bytes": 231,
+          "transfer": 531,
+          "started": 408.2999999821186,
+          "ended": 481.5,
+          "duration": 73.2000000178814
+        },
+        {
+          "path": "/api/watch",
+          "search": "?desk=SOUTH-COM&focus=CASE-001",
+          "bytes": 1502,
+          "transfer": 1802,
+          "started": 546.2999999821186,
+          "ended": 622.3999999761581,
+          "duration": 76.09999999403954
+        }
+      ]
+    }
+  },
+  "initialDom": {
+    "rowCount": 32,
+    "order": [
+      "CASE-001",
+      "CASE-003",
+      "CASE-007",
+      "CASE-009",
+      "CASE-013",
+      "CASE-015",
+      "CASE-019",
+      "CASE-061",
+      "CASE-031",
+      "CASE-045",
+      "CASE-049",
+      "CASE-075",
+      "CASE-091",
+      "CASE-033",
+      "CASE-037",
+      "CASE-063",
+      "CASE-079",
+      "CASE-093",
+      "CASE-021",
+      "CASE-025",
+      "CASE-051",
+      "CASE-067",
+      "CASE-081",
+      "CASE-085",
+      "CASE-039",
+      "CASE-055",
+      "CASE-069",
+      "CASE-073",
+      "CASE-027",
+      "CASE-043",
+      "CASE-057",
+      "CASE-087"
+    ],
+    "conclusions": {
+      "CASE-001": "today-urgent",
+      "CASE-003": "today-urgent",
+      "CASE-007": "today-urgent",
+      "CASE-009": "today-urgent",
+      "CASE-013": "today-urgent",
+      "CASE-015": "today-urgent",
+      "CASE-019": "today-urgent",
+      "CASE-061": "ontime-waiting",
+      "CASE-031": "ontime-waiting",
+      "CASE-045": "ontime-waiting",
+      "CASE-049": "ontime-waiting",
+      "CASE-075": "ontime-waiting",
+      "CASE-091": "ontime-waiting",
+      "CASE-033": "ontime-waiting",
+      "CASE-037": "ontime-waiting",
+      "CASE-063": "ontime-waiting",
+      "CASE-079": "ontime-waiting",
+      "CASE-093": "ontime-waiting",
+      "CASE-021": "ontime-waiting",
+      "CASE-025": "ontime-waiting",
+      "CASE-051": "ontime-waiting",
+      "CASE-067": "ontime-waiting",
+      "CASE-081": "ontime-waiting",
+      "CASE-085": "ontime-waiting",
+      "CASE-039": "ontime-waiting",
+      "CASE-055": "ontime-waiting",
+      "CASE-069": "ontime-waiting",
+      "CASE-073": "ontime-waiting",
+      "CASE-027": "ontime-waiting",
+      "CASE-043": "ontime-waiting",
+      "CASE-057": "ontime-waiting",
+      "CASE-087": "ontime-waiting"
+    },
+    "counts": {
+      "waiting": "32",
+      "today": "7",
+      "ontime": "25",
+      "done": "0",
+      "overdue": "0"
+    },
+    "operableRows": 32,
+    "buttonCount": 96,
+    "focus": "CASE-001",
+    "ready": "true",
+    "cls": 0.004528916939370012,
+    "traceLength": 1
+  },
+  "watchAfterCross": {
+    "conclusion": "ontime-crossed",
+    "pill": "截止时点已过 · 该包在期限内发出，按按时补正查验",
+    "deadline": "适用期限 2026-12-10 11:42 周四 · 截止时点已过",
+    "basis": "依据 CAL-BIZ-01 v2 · Asia/Shanghai 当地时间 · 海湾商事台·签收员周禾 / 北岸提交台·001"
+  },
+  "windowB": {
+    "observationMs": 30000,
+    "postReadyApiTransfer": 0,
+    "postReadyApiCount": 0,
+    "ssePayloadBytes": 3324,
+    "sseWireCdpDelta": 3448,
+    "sseFramingAllowance": 1024,
+    "totalTransfer": 4348
+  },
+  "isolation": {
+    "orderBefore": [
+      "CASE-001",
+      "CASE-003",
+      "CASE-007",
+      "CASE-009",
+      "CASE-013",
+      "CASE-015",
+      "CASE-019",
+      "CASE-061",
+      "CASE-031",
+      "CASE-045",
+      "CASE-049",
+      "CASE-075",
+      "CASE-091",
+      "CASE-033",
+      "CASE-037",
+      "CASE-063",
+      "CASE-079",
+      "CASE-093",
+      "CASE-021",
+      "CASE-025",
+      "CASE-051",
+      "CASE-067",
+      "CASE-081",
+      "CASE-085",
+      "CASE-039",
+      "CASE-055",
+      "CASE-069",
+      "CASE-073",
+      "CASE-027",
+      "CASE-043",
+      "CASE-057",
+      "CASE-087"
+    ],
+    "orderAfter": [
+      "CASE-001",
+      "CASE-003",
+      "CASE-007",
+      "CASE-009",
+      "CASE-013",
+      "CASE-015",
+      "CASE-019",
+      "CASE-061",
+      "CASE-031",
+      "CASE-045",
+      "CASE-049",
+      "CASE-075",
+      "CASE-091",
+      "CASE-033",
+      "CASE-037",
+      "CASE-063",
+      "CASE-079",
+      "CASE-093",
+      "CASE-021",
+      "CASE-025",
+      "CASE-051",
+      "CASE-067",
+      "CASE-081",
+      "CASE-085",
+      "CASE-039",
+      "CASE-055",
+      "CASE-069",
+      "CASE-073",
+      "CASE-027",
+      "CASE-043",
+      "CASE-057",
+      "CASE-087"
+    ],
+    "focus": "CASE-001",
+    "ignoredOther": [
+      {
+        "t": 27188,
+        "event": "ignore-other-desk",
+        "desk": "SOUTH-MED",
+        "id": "CASE-005"
+      }
+    ]
+  },
+  "layout": {
+    "cls": 0.015785130650315407,
+    "entries": [
+      {
+        "value": 0.004528916939370012,
+        "startTime": 551.7999999821186
+      },
+      {
+        "value": 0.0027683565059185553,
+        "startTime": 25582.29999998212
+      },
+      {
+        "value": 0.00848785720502684,
+        "startTime": 25705.19999998808
+      }
+    ]
+  },
+  "endDom": {
+    "rowCount": 32,
+    "order": [
+      "CASE-001",
+      "CASE-003",
+      "CASE-007",
+      "CASE-009",
+      "CASE-013",
+      "CASE-015",
+      "CASE-019",
+      "CASE-061",
+      "CASE-031",
+      "CASE-045",
+      "CASE-049",
+      "CASE-075",
+      "CASE-091",
+      "CASE-033",
+      "CASE-037",
+      "CASE-063",
+      "CASE-079",
+      "CASE-093",
+      "CASE-021",
+      "CASE-025",
+      "CASE-051",
+      "CASE-067",
+      "CASE-081",
+      "CASE-085",
+      "CASE-039",
+      "CASE-055",
+      "CASE-069",
+      "CASE-073",
+      "CASE-027",
+      "CASE-043",
+      "CASE-057",
+      "CASE-087"
+    ],
+    "conclusions": {
+      "CASE-001": "acked-received",
+      "CASE-003": "acked-received",
+      "CASE-007": "today-urgent",
+      "CASE-009": "today-urgent",
+      "CASE-013": "today-urgent",
+      "CASE-015": "today-urgent",
+      "CASE-019": "today-urgent",
+      "CASE-061": "ontime-waiting",
+      "CASE-031": "ontime-waiting",
+      "CASE-045": "ontime-waiting",
+      "CASE-049": "ontime-waiting",
+      "CASE-075": "ontime-waiting",
+      "CASE-091": "ontime-waiting",
+      "CASE-033": "ontime-waiting",
+      "CASE-037": "ontime-waiting",
+      "CASE-063": "ontime-waiting",
+      "CASE-079": "ontime-waiting",
+      "CASE-093": "ontime-waiting",
+      "CASE-021": "ontime-waiting",
+      "CASE-025": "ontime-waiting",
+      "CASE-051": "ontime-waiting",
+      "CASE-067": "ontime-waiting",
+      "CASE-081": "ontime-waiting",
+      "CASE-085": "ontime-waiting",
+      "CASE-039": "ontime-waiting",
+      "CASE-055": "ontime-waiting",
+      "CASE-069": "ontime-waiting",
+      "CASE-073": "ontime-waiting",
+      "CASE-027": "ontime-waiting",
+      "CASE-043": "ontime-waiting",
+      "CASE-057": "ontime-waiting",
+      "CASE-087": "ontime-waiting"
+    },
+    "counts": {
+      "waiting": "30",
+      "today": "5",
+      "ontime": "25",
+      "done": "2",
+      "overdue": "0"
+    },
+    "operableRows": 32,
+    "buttonCount": 96,
+    "focus": "CASE-001",
+    "ready": "true",
+    "cls": 0.015785130650315407,
+    "traceLength": 6
+  },
+  "receiptEvidence": {
+    "textHasCutoffLocal": true,
+    "textHasCalendar": true,
+    "textHasSent": true,
+    "textHasOnTime": true,
+    "packetCutoffMatches": true,
+    "packetTimely": true,
+    "ackReceived": true,
+    "cutoffLocal": "2026-12-10 11:42",
+    "receiptText": "实际回执 · 第 2 包\n工作台确认发出\n2026-12-10T03:41:51.077Z（2026-12-10 11:41（周四，GMT+08:00））\n发送人 / 说明\n北岸提交台·001 · 期限内补正材料包\n适用营业日历\nCAL-BIZ-01 · 版本 v2 · Asia/Shanghai\n签认时点\n2026-12-10T03:41:51.075Z（2026-12-10 11:41（周四，GMT+08:00））\n当时引用的最后提交时点\n2026-12-10 11:42（周四，GMT+08:00）（2026-12-10T03:42:17.061Z）\n发出时按时判定\n是：发出时点不晚于引用截止时点\n引用约定序号\n第 1 份（退回签认）\n正式回执：确认接收\n\n同台另一接收员·林寻 · 2026-12-10T03:42:17.192Z（2026-12-10 11:42（周四，GMT+08:00））\n\n截止后核对：该包在原期限内已由工作台发出，按按时补正查验\n\n冻结材料清单（4 份）",
+    "packetRef": {
+      "seq": 1,
+      "kind": "return",
+      "calendarId": "CAL-BIZ-01",
+      "calendarVersion": 2,
+      "zone": "Asia/Shanghai",
+      "signedAt": "2026-12-10T03:41:51.075Z",
+      "cutoffAt": "2026-12-10T03:42:17.061Z",
+      "cutoffLocalText": "2026-12-10 11:42",
+      "cutoffLocalFull": "2026-12-10 11:42（周四，GMT+08:00）",
+      "cutoffDate": "2026-12-10",
+      "cutoffWeekday": "周四"
+    },
+    "ack": {
+      "status": "received",
+      "reason": "截止后核对：该包在原期限内已由工作台发出，按按时补正查验",
+      "reviewer": "同台另一接收员·林寻",
+      "at": "2026-12-10T03:42:17.192Z"
+    }
+  },
+  "auxiliaryReschedule": {
+    "materialStatus": 201,
+    "previewPrior": 1,
+    "blockedSend": {
+      "status": 409,
+      "code": "deadline-expired",
+      "message": "本次补正已超过适用营业期限（接收台当地 2026-12-10 10:31 截止），须先由双方确认新的受理期限"
+    },
+    "uiOverdueConclusion": {
+      "conclusion": "overdue-acceptance",
+      "group": "overdue"
+    },
+    "expectedNewCutoff": {
+      "iso": "2026-12-14T10:00:00.000Z",
+      "local": "2026-12-14 18:00（周一，GMT+08:00）"
+    },
+    "uiReschedule": {
+      "ok": true,
+      "observed": "await-resend",
+      "waitMs": 92
+    },
+    "uiNewDeadline": {
+      "deadline": "适用期限 2026-12-14 18:00 周一 · 剩 4 天 06 小时",
+      "basis": "依据 CAL-BIZ-01 v2 · Asia/Shanghai 当地时间 · 北岸接收台·闻笛 / 南岸提交台·004"
+    },
+    "chain": [
+      {
+        "seq": 1,
+        "kind": "return",
+        "cutoffAt": "2026-12-10T02:31:51.222Z",
+        "cutoffLocalText": "2026-12-10 10:31",
+        "calendarVersion": 2,
+        "signers": {
+          "receiver": "北岸接收台·闻笛",
+          "submitter": "南岸提交台·004"
+        }
+      },
+      {
+        "seq": 2,
+        "kind": "reschedule",
+        "cutoffAt": "2026-12-14T10:00:00.000Z",
+        "cutoffLocalText": "2026-12-14 18:00",
+        "calendarVersion": 2,
+        "signers": {
+          "receiver": "北岸接收台·闻笛",
+          "submitter": "南岸提交台·004"
+        }
+      }
+    ],
+    "resend": {
+      "status": 201,
+      "number": 2,
+      "timely": true,
+      "refSeq": 2,
+      "refCutoff": "2026-12-14T10:00:00.000Z"
+    },
+    "finalAck": {
+      "status": 201
+    }
+  },
+  "coverage": [
+    {
+      "path": "/assets/shell-7ec517c5.js",
+      "routines": 47,
+      "executed": 25
+    },
+    {
+      "path": "/assets/watch-1d27a079.js",
+      "routines": 48,
+      "executed": 37
+    }
+  ],
+  "waterfall": [
+    {
+      "path": "/",
+      "method": "GET",
+      "type": "Document",
+      "status": 200,
+      "encoded": 939,
+      "chunks": 1,
+      "failed": null
+    },
+    {
+      "path": "/desk.css",
+      "method": "GET",
+      "type": "Stylesheet",
+      "status": 200,
+      "encoded": 2427,
+      "chunks": 2,
+      "failed": null
+    },
+    {
+      "path": "/assets/shell-7ec517c5.js",
+      "method": "GET",
+      "type": "Script",
+      "status": 200,
+      "encoded": 2958,
+      "chunks": 2,
+      "failed": null
+    },
+    {
+      "path": "/api/catalog",
+      "method": "GET",
+      "type": "Fetch",
+      "status": 200,
+      "encoded": 615,
+      "chunks": 1,
+      "failed": null
+    },
+    {
+      "path": "/api/summary",
+      "method": "GET",
+      "type": "Fetch",
+      "status": 200,
+      "encoded": 514,
+      "chunks": 1,
+      "failed": null
+    },
+    {
+      "path": "/assets/watch-1d27a079.js",
+      "method": "GET",
+      "type": "Script",
+      "status": 200,
+      "encoded": 7596,
+      "chunks": 7,
+      "failed": null
+    },
+    {
+      "path": "/api/directory",
+      "method": "GET",
+      "type": "Fetch",
+      "status": 200,
+      "encoded": 472,
+      "chunks": 1,
+      "failed": null
+    },
+    {
+      "path": "/api/watch",
+      "method": "GET",
+      "type": "Fetch",
+      "status": 200,
+      "encoded": 1744,
+      "chunks": 2,
+      "failed": null
+    },
+    {
+      "path": "/api/events",
+      "method": "GET",
+      "type": "EventSource",
+      "status": 200,
+      "encoded": 3448,
+      "chunks": 6,
+      "failed": null
+    },
+    {
+      "path": "/api/packet",
+      "method": "GET",
+      "type": "Fetch",
+      "status": 200,
+      "encoded": 897,
+      "chunks": 1,
+      "failed": null
+    }
+  ],
+  "trace": [
+    {
+      "t": 633,
+      "event": "ready",
+      "desk": "SOUTH-COM",
+      "count": 32,
+      "focus": "CASE-001",
+      "counts": {
+        "waiting": 32,
+        "today": 7,
+        "ontime": 25,
+        "done": 0,
+        "overdue": 0,
+        "open": 0,
+        "total": 32
+      }
+    },
+    {
+      "t": 6151,
+      "event": "sse",
+      "seq": 302,
+      "patches": 1,
+      "bytes": 1106
+    },
+    {
+      "t": 25547,
+      "event": "conclusion",
+      "id": "CASE-001",
+      "from": "today-urgent",
+      "to": "ontime-crossed",
+      "at": 1796874137065
+    },
+    {
+      "t": 25682,
+      "event": "sse",
+      "seq": 303,
+      "patches": 1,
+      "bytes": 1126
+    },
+    {
+      "t": 27188,
+      "event": "sse",
+      "seq": 304,
+      "patches": 1,
+      "bytes": 508
+    },
+    {
+      "t": 27188,
+      "event": "ignore-other-desk",
+      "desk": "SOUTH-MED",
+      "id": "CASE-005"
+    }
+  ],
+  "reactions": {
+    "sameDeskOther": {
+      "postStatus": 201,
+      "code": null,
+      "reactionFromPostMs": 371,
+      "reactionFromInjectMs": 385,
+      "waitPollMs": 371,
+      "observed": "acked-received"
+    },
+    "deadlineCross": {
+      "crossAt": 1796874137061,
+      "obsOffsetAtCrossMs": 24647,
+      "detectedWall": 1796874137183,
+      "latencyMs": 122,
+      "observed": "ontime-crossed"
+    },
+    "watchAck": {
+      "postStatus": 201,
+      "reactionFromPostMs": 111,
+      "reactionFromInjectMs": 118,
+      "waitPollMs": 111,
+      "observed": "acked-received"
+    }
+  },
+  "beats": [
+    {
+      "beat": "same-desk-ack-other",
+      "at": 1796874117430,
+      "offsetMs": 5016,
+      "status": 201
+    },
+    {
+      "beat": "same-desk-ack-watch",
+      "at": 1796874137194,
+      "offsetMs": 24780,
+      "status": 201
+    },
+    {
+      "beat": "other-desk-ack",
+      "at": 1796874138421,
+      "offsetMs": 26007,
+      "status": 201
+    }
+  ],
+  "passed": true,
+  "durationMs": 32568
+}

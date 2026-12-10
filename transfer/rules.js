@@ -3,12 +3,12 @@ import { member,requireValue } from '../intake/fields.js';
 import { latest } from '../intake/materials.js';
 
 export const desks=Object.freeze({
-  'NORTH-MED': {title:'北岸调解接收台',shareFrom:'SOUTH',types:['freight','licence','supply'],
-    compulsory:['memo','mandate'],languages:['zh','dual']},
-  'SOUTH-MED': {title:'海湾调解接收台',shareFrom:'NORTH',types:['freight','licence','supply'],
-    compulsory:['memo','mandate'],languages:['zh','dual','en']},
-  'SOUTH-COM': {title:'海湾商事材料台',shareFrom:'NORTH',types:['freight','supply'],
-    compulsory:['memo','contract','mandate','timeline'],languages:['en','dual']},
+  'NORTH-MED': {title:'北岸调解接收台',shareFrom:'SOUTH',zone:'Asia/Shanghai',
+    types:['freight','licence','supply'],compulsory:['memo','mandate'],languages:['zh','dual']},
+  'SOUTH-MED': {title:'海湾调解接收台',shareFrom:'NORTH',zone:'Asia/Shanghai',
+    types:['freight','licence','supply'],compulsory:['memo','mandate'],languages:['zh','dual','en']},
+  'SOUTH-COM': {title:'海湾商事材料台',shareFrom:'NORTH',zone:'Asia/Shanghai',
+    types:['freight','supply'],compulsory:['memo','contract','mandate','timeline'],languages:['en','dual']},
 });
 
 export function routesFor(info) {

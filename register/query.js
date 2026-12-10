@@ -6,6 +6,7 @@ import { stage,packets } from '../transfer/lifecycle.js';
 import { inbox,receivedPacket,differences } from '../transfer/evidence.js';
 import { readiness,deskStats } from '../transfer/counters.js';
 import { deliveryList } from '../transfer/export.js';
+import { watchBoard } from '../transfer/watch.js';
 import { requireValue } from '../intake/fields.js';
 
 export function catalog() {
@@ -27,6 +28,10 @@ function auditLine(row) {
   }
   if(row.action==='send') {
     return {sequence:row.sequence,action:row.action,at:result.at,subject:result.destination,revision:result.number,status:'sent'};
+  }
+  if(row.action==='reschedule') {
+    return {sequence:row.sequence,action:row.action,at:result.signedAt,subject:result.signers?.receiver??'',
+      revision:result.seq,status:'rescheduled',cutoffAt:result.cutoffAt};
   }
   return {sequence:row.sequence,action:row.action,at:result.at,subject:result.reviewer,revision:null,status:result.status};
 }
@@ -58,6 +63,7 @@ export function query(store,path,params) {
     },id=>stages[id]??'unstarted');
   }
   if(path==='worklist') return readiness(store,params.get('destination'),params.get('mode')??'all');
+  if(path==='watch') return watchBoard(store,params.get('desk')??'SOUTH-COM',{focus:params.get('focus')});
   if(path==='counts') return {desks:deskStats(store)};
   if(path==='inbox') return inbox(store,params.get('destination'),params.get('id'));
   const id=params.get('id');

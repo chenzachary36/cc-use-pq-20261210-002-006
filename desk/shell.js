@@ -3,6 +3,7 @@ import { mountDirectory } from './directory.js';
 import { element,p,stages } from './elements.js';
 
 const panels={
+  watch:()=>import('./watch.js'),
   materials:()=>import('./materials.js'),
   dispatch:()=>import('./dispatch.js'),
   receiver:()=>import('./receiver.js'),
@@ -80,6 +81,7 @@ async function load() {
   overview.setAttribute('aria-busy','true');
   pane.replaceChildren();
   pane.removeAttribute('data-panel');
+  document.documentElement.dataset.panel=setting.panel??'home';
   for(const node of work.querySelectorAll('button')) node.setAttribute('aria-current',String(node.dataset.panel===setting.panel));
   try {
     const [data,module]=await Promise.all([read('summary'),setting.panel?panels[setting.panel]():null]);

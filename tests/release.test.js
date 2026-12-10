@@ -13,10 +13,11 @@ test('两种实际构建入口使用内容指纹，同一资源表记录真正�
   const split=await bundle('split',path);
   assert.equal(split.mode,'split');
   const initial=split.scripts.find(row=>row.entry);
-  assert.equal(initial.children.length,5);
+  assert.equal(initial.children.length,6);
   assert.ok(split.scripts.some(row=>row.name==='worklist'));
   assert.ok(split.scripts.some(row=>row.name==='receiver'));
   assert.ok(split.scripts.some(row=>row.name==='archive'));
+  assert.ok(split.scripts.some(row=>row.name==='watch'));
   const html=await readFile(join(path,'index.html'),'utf8');
   assert.ok(html.includes(initial.url));
   assert.ok(!html.includes('/ENTRY'));
